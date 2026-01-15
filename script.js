@@ -1,63 +1,15 @@
-const products = [
-  {
-    id: 1,
-    title: "Lenovo Yoga",
-    price: 3000,
-  },
-  {
-    id: 2,
-    title: "Acer Aspire",
-    price: 1800,
-  },
-  {
-    id: 3,
-    title: "Dell Vostro",
-    price: 3400,
-  },
-];
+/*Практика на получение ссылок на HTML-элементы
+Дана html страница с разметкой. В app.js создайте переменные со следующими элементами:
 
-let order = [];
+в переменную title сохраните элемент заголовка h1
 
-function addToBasket(productId) {
-  // TODO: добавить проверку наличия товара в заказе (при наличии выдать alert, что товар уже в корзине)
-  if (order.find((el) => el.id === productId))
-    return alert("Товар уже в каризне");
-  // TODO: если товар еще не в корзине, добавить его из массива products
-  const product = products.find((el) => el.id === productId);
-  order = [...order, product];
-  // Эти строчки не трогаем, они отвечают за переотрисовку страницы
-  renderCart();
-  rerenderTotalPrice();
-}
+в переменную btn сохраните элемент кнопки button#btn
 
-function removeFromBasket(productId) {
-  // TODO: описать логику удаления товара из корзины
-  order = order.filter((el) => el.id !== productId);
+в переменную subtitle сохраните элемент h2 из второй секции (с текстом Second section)
 
-  // Эти строчки не трогаем, они отвечают за переотрисовку страницы
-  renderCart();
-  rerenderTotalPrice();
-}
+в переменную sections сохраните все элементы section */
 
-function rerenderTotalPrice() {
-  // TODO: опишите функционал подсчета общей стоимости заказа
-  const totalPrice = order.reduce((acc, product) => {
-    return acc + product.price;
-  }, 0);
-
-  // Не меняйте эту строчку
-  document.getElementById("total").innerText = totalPrice;
-}
-
-// Этот метод остается без изменений
-function renderCart() {
-  const cart = document.getElementById("basket-items");
-
-  cart.innerHTML = "";
-  order.forEach((item) => {
-    const el = document.createElement("li");
-    el.innerText = item.title;
-    el.onclick = () => removeFromBasket(item.id);
-    cart.appendChild(el);
-  });
-}
+const title = document.querySelector("h1");
+const btn = document.querySelector("#btn");
+const subtitle = document.querySelector("section:nth-of-type(2) h2");
+const sections = document.querySelectorAll("section");
