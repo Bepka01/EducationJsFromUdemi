@@ -1,48 +1,21 @@
-const registeredUsers = [
-  ["admin", "KoI18"],
-  ["manager", "SuperMe108"],
-  ["editor", "12345"],
-];
-const form = document.querySelector("form");
-const inputs = document.querySelectorAll("input");
+const btn = document.querySelector("#myBtn");
+const spoiler = document.querySelector("#spoiler");
+console.log(btn, spoiler);
 
-function submitForm(event) {}
-form.addEventListener("submit", submitForm);
+btn.addEventListener("click", toggleSpoler);
+document.addEventListener("keydown", escCloseSpoiler);
 
-function submitForm(event) {
-  event.preventDefault();
-  if (ValidForm()) {
-    const loginInput = inputs[0].value.trim();
-    const passwordInput = inputs[1].value.trim();
-    console.log("Login:", loginInput, "Password:", passwordInput);
-    if (loginUser(loginInput, passwordInput)) {
-      alert("Access granted");
-      form.reset();
-    } else {
-      alert("Incorrect login or password");
-    }
+function toggleSpoler() {
+  if (spoiler.style.display === "none" || spoiler.style.display === "") {
+    spoiler.style.display = "block";
+  } else {
+    spoiler.style.display = "none";
   }
 }
-
-function ValidForm() {
-  let isValid = true;
-  inputs.forEach((input) => {
-    if (input.value.trim() === "") {
-      input.style.borderColor = "red";
-      isValid = false;
-    } else {
-      input.style.borderColor = "black";
+function escCloseSpoiler(event) {
+  if (spoiler.style.display === "block") {
+    if (event.key === "Escape") {
+      spoiler.style.display = "none";
     }
-  });
-  if (!isValid) {
-    alert("All fields are required");
   }
-  return isValid;
-}
-
-function loginUser(inputLogin, inputPassword) {
-  const user = registeredUsers.find(([login, password]) => {
-    return login === inputLogin && password === inputPassword;
-  });
-  return user !== undefined;
 }
