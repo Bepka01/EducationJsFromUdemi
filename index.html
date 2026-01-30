@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Lodash</title>
+  </head>
+
+  <body>
+    <header id="top">
+      <h1></h1>
+      <div class="action">
+        <button data-target="#contacts">contacts</button>
+        <button data-target="#features">our features</button>
+        <a href="#map">map</a>
+      </div>
+    </header>
+    <section id="features" style="background-color: aqua">
+      <h2>features</h2>
+    </section>
+    <section id="contacts" style="background-color: navajowhite">
+      <div>
+        <h2>contacts</h2>
+        <button data-target="#top" data-mt-duration="1500">go top</button>
+      </div>
+    </section>
+    <section id="map" style="background-color: red">
+      <h2>map</h2>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moveTo/1.8.2/moveTo.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
